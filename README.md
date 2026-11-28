@@ -8,7 +8,10 @@ It's a spider robot that has six legs, is quite small (like a medium size), and 
  It can walk, climb walls, and shoot spider webs. It has a cool cute face and it's Wi-Fi controlled
 
  ## How to use it
- You turn it on, connect it to the same Wi-Fi as the phone, and then you use the buttons on a website using the ESP32 to control it
+ You turn it on, connect it to the wifi that the esp 32 makes (not in the firmware yet), and then you use the buttons on a website using the ESP32 to control it
+
+ ## How it works
+ An esp 32 controls 12 servors for the legs and one for the spray, its powerd by a lipo battery.
 
  ## Cool pictures:)
  <img width="1057" height="833" alt="pcb_3d" src="https://github.com/user-attachments/assets/5dca4853-8a25-4570-8088-8327fae65212" />
