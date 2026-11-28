@@ -17,7 +17,7 @@ It's a spider robot that has six legs, is quite small (like a medium size), and 
 <img width="508" height="408" alt="spindel" src="https://github.com/user-attachments/assets/bcda59e3-6a39-4878-b3f4-a4f2548b0b26" />
 <img width="776" height="717" alt="pcb_layout" src="https://github.com/user-attachments/assets/2720c29e-94a8-444a-924c-9f348bd242e3" />
 
-## Files
+
 
 
 
