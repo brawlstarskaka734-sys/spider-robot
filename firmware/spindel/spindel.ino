@@ -59,12 +59,17 @@ int legDir(int leg, int rightDir, int leftDir) {
   return leftDir;
 }
 
+bool stopPressed() {
+  return digitalRead(STOP_PIN) == LOW;
+}
+
 void tripodStep(int rightDir, int leftDir) {
   // fas 1: grupp A lyfter
   for (int i = 0; i < 3; i++) {
     setKnee(groupA[i], LIFT);
   }
   delay(STEP_DELAY);
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
 
   // fas 2: A fram, B bak
   for (int i = 0; i < 3; i++) {
@@ -76,18 +81,21 @@ void tripodStep(int rightDir, int leftDir) {
     setHip(leg, -SWING * legDir(leg, rightDir, leftDir));
   }
   delay(STEP_DELAY);
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
 
   // fas 3: grupp A ner
   for (int i = 0; i < 3; i++) {
     setKnee(groupA[i], 0);
   }
   delay(STEP_DELAY);
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
 
   // fas 4: grupp B lyfter
   for (int i = 0; i < 3; i++) {
     setKnee(groupB[i], LIFT);
   }
   delay(STEP_DELAY);
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
 
   // fas 5: A bak, B fram
   for (int i = 0; i < 3; i++) {
@@ -99,15 +107,18 @@ void tripodStep(int rightDir, int leftDir) {
     setHip(leg, SWING * legDir(leg, rightDir, leftDir));
   }
   delay(STEP_DELAY);
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
 
   // fas 6: grupp B ner
   for (int i = 0; i < 3; i++) {
     setKnee(groupB[i], 0);
   }
   delay(STEP_DELAY);
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
 }
 
 void spray() {
+  if (stopPressed()) { digitalWrite(OE_PIN, HIGH); return; }
   moveServo(SPRAY_CH, 25);
   delay(300);
   moveServo(SPRAY_CH, 0);
@@ -212,7 +223,7 @@ void loop() {
     lastBatt = millis();
   }
 
-  if (digitalRead(STOP_PIN) == LOW) {
+  if (stopPressed()) {
     digitalWrite(LED_PIN, HIGH);
     digitalWrite(OE_PIN, HIGH);
   } else {
