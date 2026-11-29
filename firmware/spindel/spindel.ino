@@ -11,6 +11,15 @@ const int OE_PIN = 6;
 const int SPRAY_CH = 12;
 const int BATT_PIN = 1;
 
+const int HIP_MID = 90;
+const int KNEE_DOWN = 90;
+const int SWING = 20;
+const int LIFT = 30;
+const int STEP_DELAY = 200;
+
+int groupA[3] = {0, 4, 2};
+int groupB[3] = {3, 1, 5};
+
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
 Adafruit_PWMServoDriver pwm(0x40);
 WebServer server(80);
@@ -20,6 +29,82 @@ unsigned long lastBlink = 0;
 
 void moveServo(int ch, int angle) {
   pwm.setPWM(ch, 0, map(angle, 0, 180, 102, 512));
+}
+
+void setHip(int leg, int offset) {
+  int side;
+  if (leg <= 2) {
+    side = 1;
+  } else {
+    side = -1;
+  }
+  moveServo(leg * 2, HIP_MID + side * offset);
+}
+
+void setKnee(int leg, int lift) {
+  moveServo(leg * 2 + 1, KNEE_DOWN - lift);
+}
+
+void stand() {
+  for (int leg = 0; leg < 6; leg++) {
+    setHip(leg, 0);
+    setKnee(leg, 0);
+  }
+}
+
+int legDir(int leg, int rightDir, int leftDir) {
+  if (leg <= 2) {
+    return rightDir;
+  }
+  return leftDir;
+}
+
+void tripodStep(int rightDir, int leftDir) {
+  // fas 1: grupp A lyfter
+  for (int i = 0; i < 3; i++) {
+    setKnee(groupA[i], LIFT);
+  }
+  delay(STEP_DELAY);
+
+  // fas 2: A fram, B bak
+  for (int i = 0; i < 3; i++) {
+    int leg = groupA[i];
+    setHip(leg, SWING * legDir(leg, rightDir, leftDir));
+  }
+  for (int i = 0; i < 3; i++) {
+    int leg = groupB[i];
+    setHip(leg, -SWING * legDir(leg, rightDir, leftDir));
+  }
+  delay(STEP_DELAY);
+
+  // fas 3: grupp A ner
+  for (int i = 0; i < 3; i++) {
+    setKnee(groupA[i], 0);
+  }
+  delay(STEP_DELAY);
+
+  // fas 4: grupp B lyfter
+  for (int i = 0; i < 3; i++) {
+    setKnee(groupB[i], LIFT);
+  }
+  delay(STEP_DELAY);
+
+  // fas 5: A bak, B fram
+  for (int i = 0; i < 3; i++) {
+    int leg = groupA[i];
+    setHip(leg, -SWING * legDir(leg, rightDir, leftDir));
+  }
+  for (int i = 0; i < 3; i++) {
+    int leg = groupB[i];
+    setHip(leg, SWING * legDir(leg, rightDir, leftDir));
+  }
+  delay(STEP_DELAY);
+
+  // fas 6: grupp B ner
+  for (int i = 0; i < 3; i++) {
+    setKnee(groupB[i], 0);
+  }
+  delay(STEP_DELAY);
 }
 
 void spray() {
@@ -39,19 +124,19 @@ void showBattery() {
 }
 
 void walkForward() {
-  // gångrörelse kommer senare
+  tripodStep(1, 1);
 }
 
 void walkBackward() {
-  // gångrörelse kommer senare
+  tripodStep(-1, -1);
 }
 
 void turnLeft() {
-  // gångrörelse kommer senare
+  tripodStep(1, -1);
 }
 
 void turnRight() {
-  // gångrörelse kommer senare
+  tripodStep(-1, 1);
 }
 
 void handleRoot() {
@@ -107,6 +192,7 @@ void setup() {
   pwm.begin();
   pwm.setPWMFreq(50);
   moveServo(SPRAY_CH, 0);
+  stand();
 
   WiFi.softAP("Spindel", "spindel123");
   server.on("/", handleRoot);
