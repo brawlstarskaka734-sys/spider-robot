@@ -158,7 +158,8 @@ void handleRoot() {
     "<a href='/bak'>BAK</a><br>"
     "<a href='/vanster'>VANSTER</a><br>"
     "<a href='/hoger'>HOGER</a><br>"
-    "<a href='/spray'>SPRAY</a>");
+    "<a href='/spray'>SPRAY</a><br>"
+    "<a href='/mitt'>MITT</a><br>");
 }
 
 void handleSpray() {
@@ -184,6 +185,23 @@ void handleVanster() {
 void handleHoger() {
   turnRight();
   handleRoot();
+}
+
+void handleMitt() {
+  stand();
+  moveServo(SPRAY_CH, 0);
+  handleRoot();
+}
+
+void handleServo() {
+  int ch = server.arg("ch").toInt();
+  int v = server.arg("v").toInt();
+  if (server.hasArg("ch") && server.hasArg("v") && ch >= 0 && ch <= 12 && v >= 0 && v <= 180) {
+    moveServo(ch, v);
+    server.send(200, "text/plain", "OK");
+  } else {
+    server.send(400, "text/plain", "Fel: skriv /servo?ch=0-12&v=0-180");
+  }
 }
 
 void setup() {
@@ -212,6 +230,8 @@ void setup() {
   server.on("/bak", handleBak);
   server.on("/vanster", handleVanster);
   server.on("/hoger", handleHoger);
+  server.on("/mitt", handleMitt);
+  server.on("/servo", handleServo);
   server.begin();
 }
 
