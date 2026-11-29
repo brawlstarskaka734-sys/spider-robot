@@ -1,0 +1,48 @@
+Item,Qty,Description,Footprint / size,Refs,Link,Unit price (SEK),Total (SEK),Note
+PCB + JLC assembly (PCBA),1,"2 assembled boards (Economic PCBA, top side), all SMD + pin headers",gerbers.zip + production/,,https://jlcpcb.com,,,USD 111.62 (quote 2026-11-27); assembly allowed per #fallen
+AP63203WU-7 via JLC Global Sourcing,2,"3.3V buck (out of stock at JLC, sourced from DigiKey by JLC)",TSOT-23-6,U3,https://jlcpcb.com/user-center/smtPrivateLibrary,,,USD 2.40
+JLC shipping DHL,1,,,,https://jlcpcb.com,,,approx USD 23.40
+ESP32-S3-WROOM-1 module,1,MCU module,ESP32-S3-WROOM-1,U1,included in JLC PCBA,,,assembled by JLC
+PCA9685PW,1,16-ch PWM servo driver,TSSOP-28,U2,included in JLC PCBA,,,assembled by JLC
+AP63203WU,1,3.3V buck regulator,TSOT-23-6,U3,JLC Global Sourcing,,,see Global Sourcing row
+Inductor 4.7uH,1,Bourns SRN4018-4R7M (C780206); 3.9uH not stocked at JLC,SRN4018,L1,included in JLC PCBA,,,assembled by JLC
+USB-C receptacle,1,GCT USB4105 16P,USB4105,J1,included in JLC PCBA,,,assembled by JLC
+XT30 female PCB connector,1,AMASS XT30PW-F horizontal,XT30PW-F,J16,not assembled,,,PCB footprint is female; male XT30 pigtail soldered instead (see row below)
+Mini blade fuse holder,1,Keystone 3568,Keystone 3568,F1,not assembled,,,out of stock at JLC; see hand-solder row
+Schottky diode,2,D_Schottky SMA,SMA,D1 D2,included in JLC PCBA,,,assembled by JLC
+LED,1,status LED,0805 (SMD),D3,included in JLC PCBA,,,assembled by JLC
+Push button,3,SW_SPST_PTS810 (EN / BOOT / STOP),PTS810,SW1 SW2 SW5,included in JLC PCBA,,,assembled by JLC
+Electrolytic cap 1000uF,2,1000uF radial (min 10V),D10 P5,C10 C11,included in JLC PCBA,,,assembled by JLC
+Cap 100nF,3,,0805 (SMD),C1 C4 C5,included in JLC PCBA,,,assembled by JLC
+Cap 1uF,1,,0805 (SMD),C3,included in JLC PCBA,,,assembled by JLC
+Cap 10uF,1,,0805 (SMD),C2,included in JLC PCBA,,,assembled by JLC
+Cap 10uF,1,,1206 (SMD),C6,included in JLC PCBA,,,assembled by JLC
+Cap 22uF,2,,0805 (SMD),C7 C8,included in JLC PCBA,,,assembled by JLC
+Resistor 220R,13,servo signal resistors,0805 (SMD),R8-R20,included in JLC PCBA,,,assembled by JLC
+Resistor 10k,4,,0805 (SMD),R1 R2 R5 R23,included in JLC PCBA,,,assembled by JLC
+Resistor 4.7k,2,,0805 (SMD),R6 R7,included in JLC PCBA,,,assembled by JLC
+Resistor 5.1k,2,,0805 (SMD),R3 R4,included in JLC PCBA,,,assembled by JLC
+Resistor 330R,1,,0805 (SMD),R24,included in JLC PCBA,,,assembled by JLC
+Resistor 100k,1,,0805 (SMD),R21,included in JLC PCBA,,,assembled by JLC
+Resistor 33k,1,,0805 (SMD),R22,included in JLC PCBA,,,assembled by JLC
+Pin header 1x03 2.54,13,servo connectors,1x03 P2.54,J2-J14,included in JLC PCBA,,,assembled by JLC
+Pin socket 1x04 2.54,1,OLED socket,1x04 P2.54,J15,included in JLC PCBA,,,assembled by JLC
+MG90S servo 5-pack,3,13 needed (12 legs + 1 spray),,,https://www.amazon.se/dp/B095YWG2VQ,257.20,771.60,smallest packs that give 13
+LiPo 2S XT30,1,Gens ace 2S 7.4V 800mAh XT30,max 80 x 30 x 16 mm,,https://www.amazon.se/dp/B0G32TV2QM,172.31,172.31,CHECK size fits holder (75.3 x 26.5 x 13.8 planned)
+UBEC 6V 10A,1,Hobbywing UBEC 10A V2 Car,,J17 J18,https://www.amazon.se/dp/B0BCWYQYKW,488.00,488.00,
+2S LiPo balance charger,1,Haisito 2S/3S balance charger,,,https://www.amazon.se/dp/B08LMJ25GQ,239.11,239.11,remove if already owned
+OLED 0.96in I2C,1,Hailege SSD1306 128x64 4-pin,,J15,https://www.amazon.se/dp/B07Z8Q6V9C,108.49,108.49,
+Power switch SPST,1,Gebildet mini toggle SPST (12 pcs),Ø6 panel,SW3,https://www.amazon.se/dp/B0C3QZ4W6N,98.99,98.99,
+Mini blade fuse 10A,1,Gebildet 10A mini blade fuses (10 pcs),,F1,https://www.amazon.se/dp/B0F9XWZ1KW,61.99,61.99,
+Silicone wire 18 AWG red/black,1,0.75 mm2 battery/UBEC/switch wiring,,J17 J18 SW3,https://www.amazon.se/dp/B0CD22TH5J,86.79,86.79,
+Nasal spray bottle 10 ml,1,refillable 10 ml spray bottle,96.7 x Ø22,,https://www.amazon.se/dp/B0DLFW4K8G,75.67,75.67,
+Ball joint kit M3,1,M3 ball studs + links (need 6),,,https://www.amazon.se/dp/B0G1CSQD1G,163.54,163.54,CHECK kit contains studs + links
+Nano gel pads,1,anti-slip gel pads (10 pcs; need 6),,,https://www.amazon.se/dp/B0F23TWDY5,99.10,99.10,
+M3 screw kit,1,M3x6/8/10/12 button head,,,https://www.amazon.se/dp/B0B5H4663D,121.44,121.44,PCB corners M3x8 (4) + shell tabs M3x10 (4) + legs
+M2 screw kit,1,M2/M2.5/M3 hex socket kit,,,https://www.amazon.se/dp/B07TYWNHRW,82.79,82.79,spray servo tabs (2) + spray nose (4)
+Velcro straps,1,cable/battery straps,,,https://www.amazon.se/dp/B09FL5GYYL,90.00,90.00,
+PLA filament 1kg,1,printed parts (see step/),,,https://www.amazon.se/dp/B0FHH8BXY3,108.08,108.08,remove if already owned
+Mini blade fuse holder (hand solder),1,Keystone 3568 (out of stock at JLC),Keystone 3568,F1,https://www.mouser.se/c/?q=Keystone%203568,,,not available for JLC assembly
+Soldering iron,1,temperature-adjustable soldering iron set,,,https://www.amazon.se/dp/B0GRGLMZ29,243.25,243.25,I don't own one; needed for F1 + battery/UBEC/switch wires
+Solder wire 0.8 mm,1,lead-free solder with flux core,,,https://www.amazon.se/dp/B0BTXZQSGF,99.99,99.99,
+XT30 male pigtail,1,XT30 male+female with 10 cm 16 AWG (male soldered into J16),,J16,https://www.amazon.se/dp/B07C3JG9BX,72.44,72.44,battery has female XT30
