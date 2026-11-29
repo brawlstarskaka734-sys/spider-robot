@@ -2,19 +2,24 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Adafruit_PWMServoDriver.h>
+#include <WiFi.h>
+#include <WebServer.h>
 
 const int LED_PIN = 5;
 const int STOP_PIN = 4;
-const int OE_PIN = 6;      // OE sitter på pinne 6
-const int SPRAY_CH = 12;   // sprayservot = kanal 12
-const int BATT_PIN = 1;    // batterimätningen sitter på pinne 1
+const int OE_PIN = 6;
+const int SPRAY_CH = 12;
+const int BATT_PIN = 1;
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
 Adafruit_PWMServoDriver pwm(0x40);
+WebServer server(80);
+
+unsigned long lastBatt = 0;
+unsigned long lastBlink = 0;
 
 void moveServo(int ch, int angle) {
-  int pulse = map(angle, 0, 180, 102, 512);   // 0° = 102, 180° = 512
-  pwm.setPWM(ch, 0, pulse);
+  pwm.setPWM(ch, 0, map(angle, 0, 180, 102, 512));
 }
 
 void spray() {
@@ -26,7 +31,6 @@ void spray() {
 void showBattery() {
   int mv = analogReadMilliVolts(BATT_PIN) * 133 / 33;
   display.fillRect(0, 56, 50, 8, SSD1306_BLACK);
-  display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
   display.setCursor(0, 56);
   display.print(mv / 1000.0, 1);
@@ -34,9 +38,63 @@ void showBattery() {
   display.display();
 }
 
+void walkForward() {
+  // gångrörelse kommer senare
+}
+
+void walkBackward() {
+  // gångrörelse kommer senare
+}
+
+void turnLeft() {
+  // gångrörelse kommer senare
+}
+
+void turnRight() {
+  // gångrörelse kommer senare
+}
+
+void handleRoot() {
+  server.send(200, "text/html",
+    "<meta name='viewport' content='width=device-width'>"
+    "<h1>Spindel</h1>"
+    "<a href='/fram'>FRAM</a><br>"
+    "<a href='/bak'>BAK</a><br>"
+    "<a href='/vanster'>VANSTER</a><br>"
+    "<a href='/hoger'>HOGER</a><br>"
+    "<a href='/spray'>SPRAY</a>");
+}
+
+void handleSpray() {
+  spray();
+  handleRoot();
+}
+
+void handleFram() {
+  walkForward();
+  handleRoot();
+}
+
+void handleBak() {
+  walkBackward();
+  handleRoot();
+}
+
+void handleVanster() {
+  turnLeft();
+  handleRoot();
+}
+
+void handleHoger() {
+  turnRight();
+  handleRoot();
+}
+
 void setup() {
   pinMode(LED_PIN, OUTPUT);
   pinMode(STOP_PIN, INPUT);
+  pinMode(OE_PIN, OUTPUT);
+  digitalWrite(OE_PIN, LOW);
 
   Wire.begin(8, 9);
   display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
@@ -46,30 +104,36 @@ void setup() {
   display.fillRect(54, 52, 20, 4, SSD1306_WHITE);
   display.display();
 
-  pinMode(OE_PIN, OUTPUT);
-  digitalWrite(OE_PIN, LOW);
   pwm.begin();
   pwm.setPWMFreq(50);
   moveServo(SPRAY_CH, 0);
+
+  WiFi.softAP("Spindel", "spindel123");
+  server.on("/", handleRoot);
+  server.on("/spray", handleSpray);
+  server.on("/fram", handleFram);
+  server.on("/bak", handleBak);
+  server.on("/vanster", handleVanster);
+  server.on("/hoger", handleHoger);
+  server.begin();
 }
 
 void loop() {
-  static unsigned long senastBatteri = 0;
-  if (millis() - senastBatteri > 1000) {
+  server.handleClient();
+
+  if (millis() - lastBatt > 1000) {
     showBattery();
-    senastBatteri = millis();
+    lastBatt = millis();
   }
 
-  bool stopPressed = (digitalRead(STOP_PIN) == LOW);
-
-  if (stopPressed) {
+  if (digitalRead(STOP_PIN) == LOW) {
     digitalWrite(LED_PIN, HIGH);
     digitalWrite(OE_PIN, HIGH);
   } else {
     digitalWrite(OE_PIN, LOW);
-    digitalWrite(LED_PIN, HIGH);
-    delay(300);
-    digitalWrite(LED_PIN, LOW);
-    delay(300);
+    if (millis() - lastBlink > 300) {
+      digitalWrite(LED_PIN, !digitalRead(LED_PIN));
+      lastBlink = millis();
+    }
   }
 }
